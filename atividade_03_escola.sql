@@ -1,5 +1,5 @@
-CREATE DATABASE escola;
-USE escola;
+CREATE DATABASE bd_escola;
+USE bd_escola;
 
 CREATE TABLE estudantes (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -24,14 +24,19 @@ INSERT INTO estudantes (nome, turma, idade, nota, data_matricula) VALUES
 
 SELECT *
 FROM estudantes
-WHERE nota > 7.0;
-
+WHERE nota > 7.0
+ORDER BY nota DESC;
 
 SELECT *
 FROM estudantes
-WHERE nota < 7.0;
+WHERE nota < 7.0
+ORDER BY nota ASC;
 
 
 UPDATE estudantes
 SET nota = 7.5
 WHERE id = 2;
+
+SELECT *
+FROM estudantes
+ORDER BY nota ASC;

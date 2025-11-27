@@ -1,7 +1,6 @@
 CREATE DATABASE bd_rh;
 USE bd_rh;
 
-
 CREATE TABLE colaboradores (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -11,7 +10,6 @@ CREATE TABLE colaboradores (
     salario DECIMAL(10,2) NOT NULL
 );
 
-
 INSERT INTO colaboradores (nome, cargo, departamento, data_admissao, salario) VALUES
 ('Ana Oliveira', 'Analista de RH', 'Recursos Humanos', '2022-03-10', 3500.00),
 ('Geovanna Silva', 'Assistente Administrativo', 'Administrativo', '2023-01-05', 1800.00),
@@ -20,16 +18,22 @@ INSERT INTO colaboradores (nome, cargo, departamento, data_admissao, salario) VA
 ('Patrícia Souza', 'Analista Financeiro', 'Financeiro', '2021-11-15', 2500.00);
 
 
-SELECT * 
+SELECT *
 FROM colaboradores
-WHERE salario > 2000;
+WHERE salario > 2000
+ORDER BY salario DESC;
 
 
-SELECT * 
+SELECT *
 FROM colaboradores
-WHERE salario < 2000;
+WHERE salario < 2000
+ORDER BY salario ASC;
 
 
 UPDATE colaboradores
 SET salario = 1500.00
 WHERE id = 4;
+
+SELECT *
+FROM colaboradores
+ORDER BY nome ASC;

@@ -1,5 +1,5 @@
-CREATE DATABASE ecommerce;
-USE ecommerce;
+CREATE DATABASE bd_ecommerce;
+USE bd_ecommerce;
 
 
 CREATE TABLE produtos (
@@ -23,16 +23,24 @@ INSERT INTO produtos (nome, categoria, preco, estoque, data_cadastro) VALUES
 ('Teclado Mecânico Redragon Kumara', 'Acessórios', 230.00, 25, '2024-09-30');
 
 
+
 SELECT * 
 FROM produtos
-WHERE preco > 500;
+WHERE preco > 500
+ORDER BY preco DESC;
 
 
 SELECT * 
 FROM produtos
-WHERE preco < 500;
+WHERE preco < 500
+ORDER BY preco ASC;
+
 
 
 UPDATE produtos
 SET estoque = 60
 WHERE id = 3;
+
+SELECT *
+FROM produtos
+ORDER BY preco ASC;
